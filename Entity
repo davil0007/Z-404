@@ -11,10 +11,8 @@ local spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/Regul
 
 ---====== Create entity ======---
 
--- Biến kiểm soát hiệu ứng glitch
 local isGlitching = false
 
--- Hàm tạo hiệu ứng glitch đèn (Đã giảm nhẹ độ gắt)
 local function applyGlitchEffect(room)
     if not room then return end
     task.spawn(function()
@@ -25,7 +23,7 @@ local function applyGlitchEffect(room)
 
         while isGlitching do
             for _, light in pairs(lights) do
-                -- Màu sắc chuyển đổi dịu hơn
+                -- Color
                 local colors = {
                     Color3.fromRGB(150, 0, 150), -- Tím tối
                     Color3.fromRGB(0, 150, 150), -- Xanh biển tối
@@ -33,18 +31,14 @@ local function applyGlitchEffect(room)
                 }
                 light.Color = colors[math.random(1, #colors)]
                 
-                -- Tỉ lệ đèn tắt ít hơn (đèn sẽ sáng ổn định hơn)
                 light.Enabled = math.random() > 0.1 
                 
-                -- Giảm độ sáng tối đa (trước là 5, giờ tối đa là 2.5)
                 light.Brightness = math.random(0.5, 2.5)
             end
             
-            -- Tăng thời gian chờ giữa mỗi lần nhấp nháy (làm hiệu ứng chậm lại)
             task.wait(math.random(0.2, 0.4)) 
         end
 
-        -- Trả về trạng thái cũ
         for _, light in pairs(lights) do
             light.Color = Color3.fromRGB(255, 255, 255)
             light.Enabled = true
