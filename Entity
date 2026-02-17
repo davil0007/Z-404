@@ -25,9 +25,9 @@ local function applyGlitchEffect(room)
             for _, light in pairs(lights) do
                 -- Color
                 local colors = {
-                    Color3.fromRGB(150, 0, 150), -- Tím tối
-                    Color3.fromRGB(0, 150, 150), -- Xanh biển tối
-                    Color3.fromRGB(200, 200, 200) -- Trắng mờ
+                    Color3.fromRGB(150, 0, 150),
+                    Color3.fromRGB(0, 150, 150),
+                    Color3.fromRGB(200, 200, 200)
                 }
                 light.Color = colors[math.random(1, #colors)]
                 
